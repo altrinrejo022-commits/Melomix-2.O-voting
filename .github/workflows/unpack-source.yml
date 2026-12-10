@@ -1,0 +1,29 @@
+name: Unpack MELOMIX source package
+
+on:
+  push:
+    paths:
+      - "MELOMIX_2.0_Free_Hosting_Ready.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Extract application source
+        run: |
+          unzip -o MELOMIX_2.0_Free_Hosting_Ready.zip -d .
+          rm MELOMIX_2.0_Free_Hosting_Ready.zip
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Add MELOMIX 2.0 voting application source"
+            git push
+          fi
